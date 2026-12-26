@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البرناوى</title><meta name="theme-color" content="#06251f">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#06251f;color:#f6efdc;font-family:Cairo,Tahoma,sans-serif;line-height:1.7;color-scheme:dark}
+main{max-width:460px;margin:auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;border:1px solid #d9b45b;border-radius:200px 200px 20px 20px;padding:34px 16px 18px;outline:1px solid #d9b45b55;outline-offset:5px}
+h1{font-family:'Reem Kufi',Cairo,sans-serif;color:#e8c66e;font-size:2.3rem;margin:0;line-height:1.5}
+h2{color:#e8c66e;font-size:1.15rem;margin:24px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,a.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:16px;border:1px solid #d9b45b88;background:#0c3a30;color:#f6efdc;padding:14px;width:100%;text-align:center;text-decoration:none;display:block}
+.grid button{font-size:1.05rem;padding:20px 8px}.grid span{display:block;font-size:2.2rem}
+.gold{background:linear-gradient(135deg,#f3d98d,#c99a35)!important;color:#1d1604!important;border:0!important}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #f3d98d;outline-offset:2px}
+label{display:block;margin:12px 0 4px;font-weight:700}
+input,textarea,select{width:100%;font:inherit;color:#f6efdc;background:#0c3a30;border:1px solid #d9b45b66;border-radius:14px;padding:11px}
+.row{margin-top:12px}p.note{color:#b9cbc2;margin:8px 0}
+</style></head><body><main><svg width="0" height="0" style="position:absolute"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset="1" stop-color="#c08f2c"/></linearGradient></defs></svg>
+<header><img src="icon.png" alt="" width="96" height="96"><h1>البرناوى</h1><p class="note">طلبك لحد باب البيت</p></header>
+<div id="home">
+<h2>تؤمرنا بإيه؟</h2><div class="grid" id="cats"></div>
+<div class="row"><button id="again" hidden>كرر آخر طلب</button></div>
+<div class="row"><a class="btn" href="tel:+201094658004">كلّم الديلفري</a></div>
+</div>
+<form id="f" hidden novalidate>
+<h2 id="title"></h2>
+<label for="order">طلبك</label><textarea id="order" rows="4"></textarea>
+<div id="fromBox"><label for="from">هنستلم منين؟</label><input id="from"></div>
+<label for="name">اسمك</label><input id="name" autocomplete="name">
+<label for="phone">موبايلك</label><input id="phone" type="tel" autocomplete="tel">
+<label for="addr">عنوانك بالتفصيل</label><textarea id="addr" rows="2"></textarea>
+<div class="row"><button type="button" id="loc">حدد مكاني</button></div>
+<p class="note" id="locMsg" role="status"></p>
+<label for="map">اللوكيشن</label><input id="map" dir="ltr">
+<label for="pay">الدفع</label><select id="pay"><option>كاش عند الاستلام</option><option>إنستاباي</option></select>
+<div id="insta" hidden><p class="note">حوّل على <b dir="ltr">01094658004</b> وابعت سكرين التحويل في الشات.</p><button type="button" id="copy">انسخ الرقم</button></div>
+<p class="note" id="err" role="alert"></p>
+<div class="row"><button class="gold">ابعت الطلب على واتساب</button></div>
+<div class="row"><button type="button" id="back">رجوع للرئيسية</button></div>
+</form>
+</main><script>
+const $=i=>document.getElementById(i),keys=["name","phone","addr"];
+const load=k=>{try{return localStorage.getItem(k)||""}catch{return""}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const cats=[['<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M4 10h9l3 8h44l-7 26H21L11 15H4z" fill="url(#g)"/><path d="M25 23v15M35 23v15M45 23v15" stroke="#06251f" stroke-width="4"/><circle cx="25" cy="53" r="5" fill="url(#g)"/><circle cx="48" cy="53" r="5" fill="url(#g)"/></svg>',"سوبر ماركت"],['<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M8 30C8 8 56 8 56 30z" fill="url(#g)"/><rect x="6" y="34" width="52" height="8" rx="4" fill="#8a4b24"/><path d="M8 46h48c0 14-48 14-48 0z" fill="url(#g)"/><path d="M22 20h3M34 17h3M43 23h3" stroke="#fff" stroke-width="3"/></svg>',"مطعم"],['<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="20" y="4" width="24" height="56" rx="12" fill="url(#g)"/><path d="M20 32h24v16a12 12 0 01-24 0z" fill="#f6efdc"/></g></svg>',"صيدلية"],['<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 4l26 13-26 13L6 17z" fill="url(#g)"/><path d="M6 21l24 12v27L6 48zM58 21L34 33v27l24-12z" fill="#b8862c"/></svg>',"توصيل طرد"],['<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="14" cy="49" r="9" fill="url(#g)"/><circle cx="51" cy="49" r="9" fill="url(#g)"/><path d="M6 40c2-14 20-14 24-4h9l5-22h-8V8h14l-4 14 10 18-8 2-5-10-5 17H24c-2-12-14-12-18-9z" fill="url(#g)"/></svg>',"مشوار"],['<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 3l8 19 21 2-16 14 5 21-18-11-18 11 5-21L3 24l21-2z" fill="url(#g)"/></svg>',"أي حاجة تانية"]];
+let cat="";
+function open_(c,text){cat=c;$("title").textContent=c;$("order").value=text||"";$("fromBox").hidden=c!=="توصيل طرد";$("from").value="";$("map").value="";$("locMsg").textContent="";$("err").textContent="";keys.forEach(k=>$(k).value=load(k));$("home").hidden=true;$("f").hidden=false;scrollTo(0,0)}
+cats.forEach(([i,c])=>{const b=document.createElement("button");b.innerHTML=`<span>${i}</span>${c}`;b.onclick=()=>open_(c);$("cats").append(b)});
+$("again").hidden=!load("last");
+$("again").onclick=()=>open_(load("cat"),load("last"));
+$("back").onclick=()=>{$("f").hidden=true;$("home").hidden=false};
+$("pay").onchange=()=>$("insta").hidden=$("pay").value!=="إنستاباي";
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText("01094658004");$("copy").textContent="اتنسخ ✓"}catch{$("copy").textContent="انسخ الرقم يدوي"}};
+$("loc").onclick=()=>{const fail=()=>$("locMsg").textContent="معرفناش نحدد مكانك. افتح الـGPS واسمح بالإذن، أو الصق لينك من خرائط جوجل.";
+if(!navigator.geolocation)return fail();$("locMsg").textContent="بنحدد مكانك...";
+navigator.geolocation.getCurrentPosition(p=>{$("map").value=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;$("locMsg").textContent="اتحدد مكانك ✓"},fail,{enableHighAccuracy:true,timeout:15000})};
+$("f").onsubmit=e=>{e.preventDefault();const v=i=>$(i).value.trim();
+if(!v("order")||!v("name")||!v("phone")||(!v("addr")&&!v("map"))){$("err").textContent="اكتب طلبك واسمك وموبايلك، وعنوانك أو لوكيشنك.";return}
+keys.forEach(k=>save(k,v(k)));save("last",v("order"));save("cat",cat);$("again").hidden=false;
+const m=["*طلب جديد - البرناوى*","القسم: "+cat,"الطلب: "+v("order"),cat==="توصيل طرد"&&v("from")?"الاستلام من: "+v("from"):"","الاسم: "+v("name"),"الموبايل: "+v("phone"),"العنوان: "+v("addr"),"اللوكيشن: "+v("map"),"الدفع: "+v("pay")].filter(Boolean).join("\n");
+location.href="https://wa.me/201094658004?text="+encodeURIComponent(m)};
+</script></body></html>
